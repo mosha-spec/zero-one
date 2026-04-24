@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zero One - Smart Links</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    :root {
+        --primary-red: #ff3b3b;
+        --bg-black: #000000;
+        --btn-radius: 12px;
+        --glow: 0 0 15px rgba(255, 59, 59, 0.4);
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Cairo', sans-serif;
+        background: var(--bg-black);
+        color: white;
+        overflow-x: hidden;
+    }
+
+    /* Intro Animation */
+    .intro {
+        position: fixed;
+        inset: 0;
+        background: black;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        animation: fadeOut 1s ease forwards 1.5s;
+    }
+
+    .intro h1 {
+        font-family: 'Orbitron', sans-serif;
+        color: var(--primary-red);
+        font-size: clamp(30px, 8vw, 42px);
+        text-shadow: 0 0 20px var(--primary-red);
+    }
+
+    @keyframes fadeOut {
+        to { opacity: 0; visibility: hidden; }
+    }
+
+    /* Gradient Background */
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(255,0,0,0.12), transparent 70%);
+        z-index: -1;
+    }
+
+    .container {
+        text-align: center;
+        max-width: 420px;
+        margin: auto;
+        padding: 40px 20px;
+    }
+
+    .logo {
+        width: 130px;
+        height: 130px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #ff0000, #000);
+        box-shadow: 0 0 35px var(--primary-red);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .logo span {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    h1 { color: var(--primary-red); margin-bottom: 5px; font-size: 28px; }
+    p { color: #bbb; margin-bottom: 30px; font-size: 15px; }
+
+    /* Buttons Style */
+    .btn {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin: 14px 0;
+        padding: 16px;
+        border-radius: var(--btn-radius);
+        text-decoration: none;
+        color: white;
+        font-weight: 700;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        border: 1px solid transparent;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .btn i { width: 25px; font-size: 20px; text-align: center; }
+
+    .btn:active { transform: scale(0.96); }
+    .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--glow);
+        filter: brightness(1.1);
+    }
+
+    /* Section Titles */
+    .section-title {
+        margin: 40px 0 20px;
+        color: var(--primary-red);
+        font-size: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .section-title::before, .section-title::after {
+        content: "";
+        height: 1px;
+        flex: 1;
+        background: linear-gradient(to right, transparent, var(--primary-red), transparent);
+    }
+
+    /* Colors Styles */
+    .whatsapp { background: #25D366; }
+    .instagram { background: #E1306C; }
+    .facebook { background: #1877F2; }
+    .tiktok { background: #111; border: 1px solid #333; }
+    .email { background: #f59e0b; }
+    .instapay { background: #6c2bd9; }
+    .paymob { background: #00c2ff; }
+    .vodafone { background: #e60000; }
+    .okx { background: #111; border: 1px solid #ffffff33; }
+
+    /* Toast Notification */
+    #toast {
+        visibility: hidden;
+        min-width: 200px;
+        background-color: #333;
+        color: #fff;
+        text-align: center;
+        border-radius: 30px;
+        padding: 10px;
+        position: fixed;
+        z-index: 1001;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 14px;
+        border: 1px solid var(--primary-red);
+    }
+
+    #toast.show { visibility: visible; animation: fadeInOut 2.5s; }
+
+    @keyframes fadeInOut {
+        0%, 100% { opacity: 0; }
+        15%, 85% { opacity: 1; }
+    }
+
+    .footer {
+        margin-top: 40px;
+        color: #555;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+    <h1>ZERO ONE</h1>
+</div>
+
+<div id="toast">تم النسخ بنجاح ✅</div>
+
+<div class="container">
+
+    <div class="logo">
+        <span>ZERO ONE</span>
+    </div>
+
+    <h1>Zero One</h1>
+    <p>🔥 استلم الويبسايت الخاص بيك في 24 ساعة</p>
+
+    <a class="btn whatsapp" href="https://wa.me/201025234025" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i> واتساب 1
+    </a>
+
+    <a class="btn whatsapp" href="https://wa.me/201025235325" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i> واتساب 2
+    </a>
+
+    <a class="btn instagram" href="https://www.instagram.com/mosha.5aled" target="_blank">
+        <i class="fa-brands fa-instagram"></i> إنستجرام
+    </a>
+
+    <a class="btn facebook" href="https://www.facebook.com/share/1CiyP9gfag/" target="_blank">
+        <i class="fa-brands fa-facebook"></i> فيسبوك
+    </a>
+
+    <a class="btn tiktok" href="https://tiktok.com/@zero.one.market" target="_blank">
+        <i class="fa-brands fa-tiktok"></i> تيك توك
+    </a>
+
+    <a class="btn email" href="mailto:moshaalhak@gmail.com">
+        <i class="fa-solid fa-envelope"></i> إيميل
+    </a>
+
+    <h2 class="section-title">💰 طرق الدفع والتبرع</h2>
+
+    <a class="btn instapay" href="https://ipn.eg/S/moshaalhakgmail.com/instapay/30QJEw" target="_blank">
+        <i class="fa-solid fa-money-bill-transfer"></i> إنستا باي
+    </a>
+
+    <div class="btn paymob" onclick="copyToClipboard('309144309', 'تم نسخ ID منصة Bybit')">
+        <i class="fa-solid fa-wallet"></i>   (Bybit ID)
+    </div>
+
+    <a class="btn vodafone" href="tel:01025234025">
+        <i class="fa-solid fa-hand-holding-dollar"></i> فودافون كاش
+    </a>
+
+    <div class="btn okx" onclick="copyToClipboard('XKOa5140413c06cb26c519ce1c54011596947a768b6', 'تم نسخ ID منصة OKX')">
+        <i class="fa-brands fa-bitcoin"></i> OKX (USDT X layer)
+    </div>
+
+    <div class="footer">MADE BY ZERO ONE 🔥</div>
+
+</div>
+
+<script>
+function copyToClipboard(text, message) {
+    navigator.clipboard.writeText(text).then(function() {
+        showToast(message);
+    }, function(err) {
+        console.error('Could not copy text: ', err);
+    });
+}
+
+function showToast(message) {
+    var toast = document.getElementById("toast");
+    toast.innerText = message;
+    toast.className = "show";
+    setTimeout(function(){ toast.className = toast.className.replace("show", ""); }, 2500);
+}
+</script>
+
+</body>
+</html>
